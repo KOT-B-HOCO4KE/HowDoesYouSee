@@ -1,0 +1,8 @@
+# Aperture runtime dependencies (tested on Python 3.14, Windows 11).
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
+python-dotenv==1.2.4
+pillow==13.0.0
+numpy==2.5.5
+scipy==1.18.1

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1067" viewBox="0 0 1600 1067">
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EADFCB"/>
+      <stop offset=".55" stop-color="#DFD0B8"/>
+      <stop offset="1" stop-color="#CDB99D"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".2" cy=".1" r=".8">
+      <stop offset="0" stop-color="#FFF7E8" stop-opacity=".85"/>
+      <stop offset=".6" stop-color="#FFF1DA" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FFF1DA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#F8F1E4"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FDFBF5"/>
+      <stop offset="1" stop-color="#F6F0E4"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="8" dy="18" stdDeviation="16" flood-color="#3A2A18" flood-opacity=".28"/>
+    </filter>
+    <filter id="shadowSmall" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="4" dy="10" stdDeviation="10" flood-color="#3A2A18" flood-opacity=".22"/>
+    </filter>
+  </defs>
+
+  <!-- Desk -->
+  <rect width="1600" height="1067" fill="url(#desk)"/>
+  <rect width="1600" height="1067" fill="url(#sun)"/>
+  <g opacity=".12" stroke="#6F5A3D" stroke-width="1">
+    <path d="M0 120h1600M0 340h1600M0 610h1600M0 890h1600"/>
+    <path d="M240 0v1067M760 0v1067M1260 0v1067"/>
+  </g>
+
+  <!-- Magazine page -->
+  <g transform="rotate(-1.4 570 533)" filter="url(#shadow)">
+    <rect x="70" y="62" width="1010" height="944" rx="5" fill="url(#paper)"/>
+    <path d="M70 62h1010v14H70z" fill="#F2E7D4"/>
+    <rect x="946" y="62" width="22" height="118" fill="#E4572E"/>
+
+    <!-- Running head -->
+    <text x="132" y="136" font-family="Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="3.6" fill="#BC401B">АПЕРТУРА · ЖУРНАЛ О ЗРЕНИИ</text>
+    <text x="924" y="136" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="1.8" fill="#7C766B">№ 04 — 2026</text>
+    <path d="M132 158h896" stroke="#1B2A26" stroke-width="2"/>
+
+    <!-- Headline -->
+    <text x="128" y="270" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="94" letter-spacing="-3" fill="#13201C">Тихий свет</text>
+    <text x="128" y="364" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="94" letter-spacing="-2" fill="#BC401B">над бухтой</text>
+
+    <!-- Deck -->
+    <text x="132" y="420" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#3A4850">Что остаётся от пейзажа, когда хрусталик</text>
+    <text x="132" y="454" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#3A4850">теряет прозрачность, а сетчатка — покой?</text>
+    <path d="M132 486h896" stroke="#CFC4B2" stroke-width="1.5"/>
+
+    <!-- Column 1 -->
+    <g font-family="Georgia, 'Times New Roman', serif" font-size="21.5" fill="#283530">
+      <text x="132" y="530">Утро начинается с размытых</text>
+      <text x="132" y="561">контуров: чайник, окно, край</text>
+      <text x="132" y="592">стола. Мозг старается собрать</text>
+      <text x="132" y="623">картинку из того, что доходит</text>
+      <text x="132" y="654">до сетчатки, — и часто</text>
+      <text x="132" y="685">догадывается лучше, чем видит.</text>
+      <text x="132" y="737">Резкость — это не только</text>
+      <text x="132" y="768">хрусталик. Это расстояние,</text>
+      <text x="132" y="799">свет, зрачок и привычка</text>
+      <text x="132" y="830">смотреть. Меняя один параметр,</text>
+      <text x="132" y="861">мы меняем весь кадр.</text>
+    </g>
+
+    <!-- Pull quote -->
+    <path d="M132 902v104" stroke="#E4572E" stroke-width="5" stroke-linecap="round"/>
+    <text x="154" y="931" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="27" fill="#13201C">Ясность — это не про</text>
+    <text x="154" y="965" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="27" fill="#13201C">идеальный глаз, а про</text>
+    <text x="154" y="999" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="27" fill="#BC401B">доступный смысл.</text>
+
+    <!-- Column 2 -->
+    <g font-family="Georgia, 'Times New Roman', serif" font-size="21.5" fill="#283530">
+      <text x="566" y="530">Проверьте себя: отойдите</text>
+      <text x="566" y="561">от экрана на два метра</text>
+      <text x="566" y="592">и прочитайте мелкий шрифт</text>
+      <text x="566" y="623">в самом низу страницы.</text>
+      <text x="566" y="654">Если строки сливаются,</text>
+      <text x="566" y="685">попробуйте увеличить</text>
+      <text x="566" y="716">расстояние до экрана</text>
+      <text x="566" y="747">или шрифт — это не слабость,</text>
+      <text x="566" y="778">а информация.</text>
+      <text x="566" y="830">Хороший интерфейс</text>
+      <text x="566" y="861">остаётся читаемым,</text>
+      <text x="566" y="892">когда зрение неидеально.</text>
+    </g>
+    <g font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#8A8173">
+      <text x="566" y="934">ЧИТАЙТЕ · СРАВНИВАЙТЕ</text>
+      <text x="566" y="955">МЕНЯЙТЕ НАСТРОЙКИ</text>
+    </g>
+
+  </g>
+
+  <!-- Test card -->
+  <g filter="url(#shadowSmall)">
+    <rect x="1120" y="98" width="404" height="868" rx="24" fill="#16231F"/>
+    <rect x="1112" y="106" width="404" height="868" rx="24" fill="url(#card)" stroke="#D9CEBD" stroke-width="1.5"/>
+
+    <text x="1314" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="3.2" fill="#BC401B">ПРОВЕРКА РЕЗКОСТИ</text>
+    <path d="M1146 174h336" stroke="#D8CEBD" stroke-width="1.5"/>
+
+    <!-- Eye chart -->
+    <g font-family="Arial, sans-serif" font-weight="700" fill="#13201C" text-anchor="middle">
+      <text x="1314" y="262" font-size="82" letter-spacing="20">Ш Б</text>
+      <text x="1314" y="346" font-size="60" letter-spacing="15">М Н К</text>
+      <text x="1314" y="414" font-size="44" letter-spacing="11">Ы И Б Ш</text>
+      <text x="1314" y="469" font-size="33" letter-spacing="9">В Е Н К М</text>
+      <text x="1314" y="514" font-size="25" letter-spacing="7">А О С Д Ж</text>
+      <text x="1314" y="551" font-size="19.5" letter-spacing="5.5">Л П Р Т Г И</text>
+      <text x="1314" y="581" font-size="15.5" letter-spacing="3">0123456789</text>
+    </g>
+
+    <path d="M1146 602h336" stroke="#D8CEBD" stroke-width="1.5"/>
+    <text x="1314" y="630" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12.5" letter-spacing="2.6" fill="#6F6A60">ЦВЕТОВЫЕ ПОЛЯ</text>
+
+    <!-- Colour swatches: red, orange, yellow, green -->
+    <g>
+      <rect x="1162" y="646" width="70" height="48" rx="9" fill="#D6382B"/>
+      <rect x="1242" y="646" width="70" height="48" rx="9" fill="#E7872F"/>
+      <rect x="1322" y="646" width="70" height="48" rx="9" fill="#E5BE3E"/>
+      <rect x="1402" y="646" width="70" height="48" rx="9" fill="#3E8E59"/>
+      <rect x="1162" y="730" width="70" height="48" rx="9" fill="#2B8C86"/>
+      <rect x="1242" y="730" width="70" height="48" rx="9" fill="#2D60A8"/>
+      <rect x="1322" y="730" width="70" height="48" rx="9" fill="#6C4FA8"/>
+      <rect x="1402" y="730" width="70" height="48" rx="9" fill="#C65483"/>
+    </g>
+    <g font-family="Arial, sans-serif" font-size="10.5" fill="#7B7468" text-anchor="middle">
+      <text x="1197" y="711">красный</text><text x="1277" y="711">оранжевый</text><text x="1357" y="711">жёлтый</text><text x="1437" y="711">зелёный</text>
+      <text x="1197" y="795">бирюзовый</text><text x="1277" y="795">синий</text><text x="1357" y="795">фиолетовый</text><text x="1437" y="795">розовый</text>
+    </g>
+
+    <path d="M1146 818h336" stroke="#D8CEBD" stroke-width="1.5"/>
+
+    <!-- Bottom info -->
+    <text x="1146" y="852" font-family="Arial, sans-serif" font-weight="700" font-size="11.5" letter-spacing="1.6" fill="#6F6A60">ДИСТАНЦИЯ</text>
+    <text x="1146" y="898" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="42" fill="#13201C">40 см</text>
+    <text x="1292" y="864" font-family="Arial, sans-serif" font-size="12.5" fill="#4E5A55">Закройте один глаз.</text>
+    <text x="1292" y="884" font-family="Arial, sans-serif" font-size="12.5" fill="#4E5A55">Читайте сверху вниз —</text>
+    <text x="1292" y="904" font-family="Arial, sans-serif" font-size="12.5" fill="#4E5A55">до самой мелкой строки.</text>
+    <g transform="translate(1148 926)">
+      <circle cx="0" cy="0" r="1.8" fill="#E4572E"/>
+      <text x="10" y="4" font-family="Arial, sans-serif" font-size="10.5" fill="#8A8173">не заменяет визит к офтальмологу</text>
+    </g>
+  </g>
+
+  <!-- Glasses on the desk -->
+  <g transform="translate(1330 1006) rotate(-7)" filter="url(#shadowSmall)">
+    <path d="M-94 0 C-52 -10 -30 -10 -12 -2 M94 0 C52 -10 30 -10 12 -2" fill="none" stroke="#1B2A26" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="-54" cy="2" r="39" fill="#FFFFFF" fill-opacity=".22" stroke="#1B2A26" stroke-width="7"/>
+    <circle cx="54" cy="2" r="39" fill="#FFFFFF" fill-opacity=".22" stroke="#1B2A26" stroke-width="7"/>
+    <path d="M-17 -2 Q0 -13 17 -2" fill="none" stroke="#1B2A26" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-93 -1 L-148 -20 M93 -1 L146 -24" fill="none" stroke="#1B2A26" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M-80 -20 A31 31 0 0 1 -42 -23" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+    <path d="M28 -20 A31 31 0 0 1 66 -23" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Pencil -->
+  <g transform="translate(1500 774) rotate(14)" filter="url(#shadowSmall)">
+    <rect x="-9" y="0" width="18" height="152" rx="4" fill="#E4572E"/>
+    <rect x="-9" y="0" width="7" height="152" rx="3" fill="#F07A54" opacity=".75"/>
+    <rect x="-9" y="0" width="18" height="18" rx="4" fill="#C9C2B3"/>
+    <path d="M-9 152 L0 184 L9 152 Z" fill="#E7D2B0"/>
+    <path d="M-3.2 171 L0 184 L3.2 171 Z" fill="#1B2A26"/>
+  </g>
+</svg>

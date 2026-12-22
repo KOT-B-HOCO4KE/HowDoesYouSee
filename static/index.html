@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13201c">
+  <title>Апертура — симулятор зрения: увидеть мир чужими глазами</title>
+  <meta name="description" content="Загрузите фотографию, настройте близорукость, дальнозоркость, астигматизм, пресбиопию, катаракту, глаукому, ВМД, мушки и дальтонизм — и посмотрите, как меняется изображение. Есть открытый API.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/literata-cyrillic-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#studio">Перейти к симулятору</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Апертура — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <circle cx="18" cy="18" r="16.25" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="10.5" fill="#E4572E"/>
+            <circle cx="21.7" cy="14.3" r="3.6" fill="#0E1513"/>
+            <path d="M18 1.75v5.4M34.25 18h-5.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">апертура</span>
+          <span class="brand-sub">vision lab</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Разделы страницы">
+        <a href="#studio">Симулятор</a>
+        <a href="#method">Как считается</a>
+        <a href="#api">API</a>
+      </nav>
+
+      <a class="header-cta" href="/docs" target="_blank" rel="noopener">
+        Swagger
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+          <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero container" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Волновая оптика · 3 длины волны · открытый API</p>
+        <h1 id="heroTitle">Увидеть мир <em>чужими глазами</em></h1>
+        <p class="hero-lede">Загрузите фотографию, настройте близорукость, астигматизм, катаракту или другое нарушение — и посмотрите, что останется от кадра.</p>
+      </div>
+
+      <div class="hero-figure" aria-hidden="true">
+        <svg viewBox="0 0 260 170" class="hero-svg">
+          <defs>
+            <radialGradient id="psfGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#E4572E" stop-opacity=".24"/>
+              <stop offset="70%" stop-color="#E4572E" stop-opacity=".06"/>
+              <stop offset="100%" stop-color="#E4572E" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="psfClip"><circle cx="130" cy="85" r="52"/></clipPath>
+          </defs>
+          <circle cx="130" cy="85" r="78" fill="url(#psfGlow)"/>
+          <g fill="none" stroke="#13201C" stroke-opacity=".14" stroke-width="1">
+            <circle cx="130" cy="85" r="70"/>
+            <circle cx="130" cy="85" r="42"/>
+            <path d="M42 85h176M130 7v156"/>
+          </g>
+          <g clip-path="url(#psfClip)">
+            <circle cx="130" cy="85" r="50" fill="#FBF9F4" stroke="#13201C" stroke-width="1.4"/>
+            <g stroke="#13201C" stroke-opacity=".55" stroke-width="1.1">
+              <path d="M130 38v94M83 85h94M97 52l66 66M163 52l-66 66"/>
+            </g>
+            <ellipse cx="130" cy="85" rx="17" ry="31" fill="#E4572E" fill-opacity=".22" stroke="#E4572E" stroke-width="1.6"/>
+            <ellipse cx="130" cy="85" rx="31" ry="9" fill="none" stroke="#1E6B63" stroke-width="1.6" stroke-dasharray="3 4"/>
+            <circle cx="130" cy="85" r="4.5" fill="#13201C"/>
+          </g>
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#13201C" fill-opacity=".62" letter-spacing=".08em">
+            <text x="194" y="44">PSF</text>
+            <text x="194" y="57">550 нм</text>
+            <text x="14" y="147">−0.75 D</text>
+            <text x="196" y="147">ось 180°</text>
+          </g>
+        </svg>
+        <div class="hero-facts">
+          <div><strong>9</strong><span>нарушений</span></div>
+          <div><strong>FFT</strong><span>волновая оптика</span></div>
+          <div><strong>REST</strong><span>JSON + multipart</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STUDIO ================= -->
+    <section id="studio" class="container studio" aria-label="Симулятор зрения">
+      <!-- Controls -->
+      <aside class="panel controls" aria-labelledby="controlsTitle">
+        <div class="panel-head">
+          <div>
+            <span class="step-index">01</span>
+            <h2 id="controlsTitle">Настройки зрения</h2>
+          </div>
+          <button type="button" class="text-btn" id="resetBtn">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.2v3h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Сбросить
+          </button>
+        </div>
+
+        <div class="presets-block">
+          <div class="block-kicker">Быстрый старт</div>
+          <div id="presets" class="presets-grid" role="group" aria-label="Готовые сценарии">
+            <span class="presets-loading">Загружаем пресеты…</span>
+          </div>
+        </div>
+
+        <!-- Refraction -->
+        <div class="control-group">
+          <div class="group-title">
+            <h3>Рефракция</h3>
+            <span class="group-hint">по рецепту на очки</span>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="sphereRange">Сфера <span class="field-code">S</span></label>
+              <div class="field-side">
+                <span class="field-tag" id="sphereTag">эмметропия</span>
+                <output class="field-value" data-out="sphere_d" for="sphereRange">0.00 D</output>
+                <div class="num-wrap">
+                  <input class="num-input" id="sphereNumber" data-number="sphere_d" type="number" inputmode="decimal" min="-15" max="12" step="0.25" value="0" aria-label="Сфера, диоптрии">
+                  <span>D</span>
+                </div>
+              </div>
+            </div>
+            <input class="range" id="sphereRange" data-slider="sphere_d" type="range" min="-15" max="12" step="0.25" value="0">
+            <div class="range-scale"><span>−15 миопия</span><span>0</span><span>+12 гиперметропия</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="cylinderRange">Цилиндр <span class="field-code">C</span></label>
+              <div class="field-side">
+                <output class="field-value" data-out="cylinder_d" for="cylinderRange">0.00 D</output>
+                <div class="num-wrap">
+                  <input class="num-input" id="cylinderNumber" data-number="cylinder_d" type="number" inputmode="decimal" min="-6" max="6" step="0.25" value="0" aria-label="Цилиндр, диоптрии">
+                  <span>D</span>
+                </div>
+              </div>
+            </div>
+            <input class="range" id="cylinderRange" data-slider="cylinder_d" type="range" min="-6" max="6" step="0.25" value="0">
+            <div class="range-scale"><span>−6</span><span>стандартная запись — с минусом</span><span>+6</span></div>
+          </div>
+
+          <div class="field axis-field" id="axisFields">
+            <div class="field-head">
+              <label for="axisRange">Ось цилиндра <span class="field-code">Ax</span></label>
+              <div class="field-side">
+                <div class="axis-dial" id="axisDial" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+                    <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-opacity=".22"/>
+                    <path d="M24 2.5v4M45.5 24h-4M24 45.5v-4M2.5 24h4" stroke="currentColor" stroke-opacity=".45" stroke-linecap="round"/>
+                    <g class="axis-dial-line">
+                      <path d="M7.5 24h33" stroke="#E4572E" stroke-width="2.6" stroke-linecap="round"/>
+                    </g>
+                    <circle cx="24" cy="24" r="3" fill="currentColor"/>
+                  </svg>
+                </div>
+                <output class="field-value" data-out="axis_deg" for="axisRange">0°</output>
+                <div class="num-wrap">
+                  <input class="num-input" id="axisNumber" data-number="axis_deg" type="number" inputmode="numeric" min="0" max="180" step="1" value="0" aria-label="Ось цилиндра, градусы">
+                  <span>°</span>
+                </div>
+              </div>
+            </div>
+            <input class="range" id="axisRange" data-slider="axis_deg" type="range" min="0" max="180" step="1" value="0">
+            <div class="range-scale"><span>0° горизонталь</span><span>90° вертикаль</span><span>180°</span></div>
+          </div>
+        </div>
+
+        <!-- Viewing conditions -->
+        <div class="control-group">
+          <div class="group-title">
+            <h3>Условия просмотра</h3>
+            <span class="group-hint">влияют на аккомодацию</span>
+          </div>
+
+          <div class="field compact">
+            <div class="field-head">
+              <label for="distanceSelect">Расстояние до сцены</label>
+            </div>
+            <div class="select-wrap">
+              <select id="distanceSelect" class="select" data-select="viewing_distance_m">
+                <option value="0.25">25 см — телефон</option>
+                <option value="0.33">33 см — книга</option>
+                <option value="0.4">40 см — чтение</option>
+                <option value="0.5">50 см — монитор</option>
+                <option value="1">1 м</option>
+                <option value="2">2 м</option>
+                <option value="3">3 м</option>
+                <option value="5">5 м</option>
+                <option value="10">10 м</option>
+                <option value="inf">Вдаль (∞)</option>
+              </select>
+              <svg class="select-chev" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="ageRange">Возраст</label>
+              <output class="field-value" data-out="age_years" for="ageRange">30 лет</output>
+            </div>
+            <input class="range" id="ageRange" data-slider="age_years" type="range" min="10" max="85" step="1" value="30">
+            <div class="field-foot">
+              <span class="hint" id="accomHint">Запас аккомодации ≈ 9.5 D</span>
+              <div class="range-scale tight"><span>10</span><span>85</span></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="pupilRange">Диаметр зрачка</label>
+              <output class="field-value" data-out="pupil_mm" for="pupilRange">4.0 мм</output>
+            </div>
+            <input class="range" id="pupilRange" data-slider="pupil_mm" type="range" min="2" max="8" step="0.1" value="4">
+            <div class="range-scale"><span>2 мм · яркий свет</span><span>8 мм · темнота</span></div>
+          </div>
+
+          <details class="micro-details">
+            <summary>
+              <span>Тонкая настройка кадра</span>
+              <svg class="chev" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="micro-body">
+              <div class="field">
+                <div class="field-head">
+                  <label for="fovRange">Поле зрения фотографии</label>
+                  <output class="field-value" data-out="field_of_view_deg" for="fovRange">45°</output>
+                </div>
+                <input class="range" id="fovRange" data-slider="field_of_view_deg" type="range" min="20" max="100" step="1" value="45">
+                <div class="range-scale"><span>20° · телефото</span><span>100° · широкий угол</span></div>
+                <p class="hint">Какую часть сцены представляет кадр по горизонтали. Чем шире угол, тем мельче размытие в пикселях при той же диоптрии.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Other impairments -->
+        <div class="control-group impairments">
+          <div class="group-title">
+            <h3>Другие нарушения</h3>
+            <span class="group-hint">накладываются поверх оптики</span>
+          </div>
+
+          <details class="impairment" data-impairment="cataract">
+            <summary>
+              <span class="imp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity=".28"/><path d="M5.5 8.5c3 1.2 4.2 4 3.4 7.4M15.4 5.8c1.2 2.2 2.6 3.2 4.3 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".65"/></svg>
+              </span>
+              <span class="imp-titles"><span class="imp-name">Катаракта</span><span class="imp-sub">помутнение хрусталика</span></span>
+              <span class="imp-badge" data-badge="cataract">выкл</span>
+              <svg class="chev" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="imp-body">
+              <div class="field">
+                <div class="field-head">
+                  <label for="cataractRange">Выраженность</label>
+                  <output class="field-value" data-out="cataract" for="cataractRange">0%</output>
+                </div>
+                <input class="range" id="cataractRange" data-slider="cataract" type="range" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="field compact">
+                <div class="field-head"><label for="cataractType">Тип помутнения</label></div>
+                <div class="select-wrap">
+                  <select id="cataractType" class="select" data-select="cataract_type">
+                    <option value="nuclear">Ядерная — желтизна и дымка</option>
+                    <option value="cortical">Кортикальная — ореолы и блики</option>
+                    <option value="subcapsular">Задняя субкапсулярная — блики в центре</option>
+                  </select>
+                  <svg class="select-chev" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <p class="hint">Рассеяние света, потеря контраста, желтоватый оттенок и ореолы вокруг ярких источников.</p>
+            </div>
+          </details>
+
+          <details class="impairment" data-impairment="glaucoma">
+            <summary>
+              <span class="imp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.6 3"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+              </span>
+              <span class="imp-titles"><span class="imp-name">Глаукома</span><span class="imp-sub">сужение поля зрения</span></span>
+              <span class="imp-badge" data-badge="glaucoma">выкл</span>
+              <svg class="chev" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="imp-body">
+              <div class="field">
+                <div class="field-head">
+                  <label for="glaucomaRange">Выраженность</label>
+                  <output class="field-value" data-out="glaucoma" for="glaucomaRange">0%</output>
+                </div>
+                <input class="range" id="glaucomaRange" data-slider="glaucoma" type="range" min="0" max="100" step="1" value="0">
+              </div>
+              <p class="hint">Модель далеко зашедшей глаукомы: периферия выпадает неровным кольцом, остаётся центральный островок. В реальности глаукома часто начинается незаметно и выглядит иначе — это лишь один из вариантов.</p>
+            </div>
+          </details>
+
+          <details class="impairment" data-impairment="amd">
+            <summary>
+              <span class="imp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.4" fill="currentColor" fill-opacity=".3"/><path d="M8.2 12c1.2-1.8 2.6-1.8 3.8 0s2.6 1.8 3.8 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </span>
+              <span class="imp-titles"><span class="imp-name">Макулодистрофия</span><span class="imp-sub">ВМД · центральная скотома</span></span>
+              <span class="imp-badge" data-badge="amd">выкл</span>
+              <svg class="chev" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="imp-body">
+              <div class="field">
+                <div class="field-head">
+                  <label for="amdRange">Выраженность</label>
+                  <output class="field-value" data-out="amd" for="amdRange">0%</output>
+                </div>
+                <input class="range" id="amdRange" data-slider="amd" type="range" min="0" max="100" step="1" value="0">
+              </div>
+              <p class="hint">Искажение прямых линий вокруг центра (метаморфопсия) и выпадение центрального зрения — приближение влажной или далеко зашедшей ВМД.</p>
+            </div>
+          </details>
+
+          <details class="impairment" data-impairment="floaters">
+            <summary>
+              <span class="imp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M5 8.5c2.4-2 4.6.8 7-1.2s4.2-.6 6.8 1.4M7.5 15.6c1.6-1.8 3.2-2.6 4.4-1s3.2 1.6 5.4-.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.8" cy="8.2" r="1.7" fill="currentColor" fill-opacity=".55"/><circle cx="7.4" cy="18.2" r="1.2" fill="currentColor" fill-opacity=".45"/></svg>
+              </span>
+              <span class="imp-titles"><span class="imp-name">Плавающие мушки</span><span class="imp-sub">помутнения стекловидного тела</span></span>
+              <span class="imp-badge" data-badge="floaters">выкл</span>
+              <svg class="chev" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="imp-body">
+              <div class="field">
+                <div class="field-head">
+                  <label for="floatersRange">Выраженность</label>
+                  <output class="field-value" data-out="floaters" for="floatersRange">0%</output>
+                </div>
+                <input class="range" id="floatersRange" data-slider="floaters" type="range" min="0" max="100" step="1" value="0">
+              </div>
+              <p class="hint">Полупрозрачные нити, кольца и точки перед сетчаткой. Сильнее всего заметны на светлом однородном фоне и «плавают» при движении взгляда — здесь они зафиксированы.</p>
+            </div>
+          </details>
+
+          <details class="impairment" data-impairment="color">
+            <summary>
+              <span class="imp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="9.3" cy="9.3" r="5" stroke="currentColor" stroke-width="1.6"/><circle cx="14.7" cy="9.3" r="5" stroke="currentColor" stroke-width="1.6" stroke-opacity=".7"/><circle cx="12" cy="14.2" r="5" stroke="currentColor" stroke-width="1.6" stroke-opacity=".45"/></svg>
+              </span>
+              <span class="imp-titles"><span class="imp-name">Цветовосприятие</span><span class="imp-sub">дальтонизм</span></span>
+              <span class="imp-badge" data-badge="color_deficiency">выкл</span>
+              <svg class="chev" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="imp-body">
+              <div class="field compact">
+                <div class="field-head"><label for="colorType">Тип</label></div>
+                <div class="select-wrap">
+                  <select id="colorType" class="select" data-select="color_deficiency">
+                    <option value="none">Обычное цветовосприятие</option>
+                    <option value="protan">Протанопия / протаномалия — красный</option>
+                    <option value="deutan">Дейтеранопия / дейтераномалия — зелёный</option>
+                    <option value="tritan">Тританопия / тританомалия — синий</option>
+                  </select>
+                  <svg class="select-chev" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <div class="field" id="colorSeverityField">
+                <div class="field-head">
+                  <label for="colorSevRange">Выраженность</label>
+                  <output class="field-value" data-out="color_deficiency_severity" for="colorSevRange">70%</output>
+                </div>
+                <input class="range" id="colorSevRange" data-slider="color_deficiency_severity" type="range" min="0" max="1" step="0.05" value="0.7">
+                <div class="range-scale"><span>лёгкая</span><span>100% — дихромазия</span></div>
+              </div>
+              <p class="hint">Матрицы Машаду, Оливейры и Фернандеша (2009) для линейного RGB. Симуляция показывает сдвиг цветовых ощущений, но не то, как мозг человека адаптируется к ним.</p>
+            </div>
+          </details>
+        </div>
+
+        <p class="controls-foot">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 4.8v.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Параметры применяются автоматически. Это образовательная модель, а не медицинская диагностика.
+        </p>
+      </aside>
+
+      <!-- Workspace -->
+      <div class="panel workspace" id="workspace" aria-labelledby="workspaceTitle">
+        <h2 id="workspaceTitle" class="sr-only">Предпросмотр результата</h2>
+        <div class="workspace-top" id="workspaceTop">
+        <div class="viewer-toolbar">
+          <div class="file-meta">
+            <span class="status-dot" id="statusDot" data-state="idle" aria-hidden="true"></span>
+            <div class="file-meta-text">
+              <strong id="fileName">Фото не выбрано</strong>
+              <span id="fileSub">Загрузите кадр, чтобы начать</span>
+            </div>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost" id="changeBtn" hidden>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h1.2l.9-1.4h4.8l.9 1.4h1.2A1.5 1.5 0 0 1 14 5.5v6A1.5 1.5 0 0 1 12.5 13h-9A1.5 1.5 0 0 1 2 11.5v-6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="2.3" stroke="currentColor" stroke-width="1.4"/></svg>
+              Заменить
+            </button>
+            <div class="download-group">
+              <select id="downloadFormat" class="format-select" aria-label="Формат файла для скачивания">
+                <option value="png">PNG</option>
+                <option value="jpeg">JPEG</option>
+              </select>
+              <button type="button" class="btn btn-primary" id="downloadBtn" disabled>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M8 2.2v8M4.8 7.2 8 10.4l3.2-3.2M2.5 12.8h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span id="downloadLabel">Скачать PNG</span>
+              </button>
+            </div>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/bmp" aria-label="Выбрать файл изображения" hidden>
+          </div>
+        </div>
+
+        <div class="viewer" id="viewer" data-state="empty">
+          <!-- Empty / drop state -->
+          <div class="dropzone" id="dropzone">
+            <div class="drop-art" aria-hidden="true">
+              <svg viewBox="0 0 120 96" width="120" height="96" fill="none">
+                <rect x="10" y="14" width="100" height="68" rx="10" fill="#FBF9F4" stroke="#13201C" stroke-opacity=".2" stroke-width="1.6" stroke-dasharray="5 5"/>
+                <circle cx="46" cy="42" r="11" fill="#E4572E" fill-opacity=".18" stroke="#E4572E" stroke-width="1.7"/>
+                <circle cx="46" cy="42" r="4.2" fill="#E4572E"/>
+                <path d="M68 36h26M68 44h18M24 66c10-9 20-9 30 0s20 9 30 0" stroke="#13201C" stroke-opacity=".5" stroke-width="1.7" stroke-linecap="round"/>
+                <circle cx="94" cy="24" r="12" fill="#1E6B63"/>
+                <path d="M94 29v-9M90.3 23.3 94 19.6l3.7 3.7" stroke="#FBF9F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Перетащите фотографию сюда</h3>
+            <p class="drop-sub">или выберите файл, вставьте из буфера <kbd>Ctrl</kbd>+<kbd>V</kbd>. JPEG, PNG, WebP или BMP.</p>
+            <button type="button" class="btn btn-primary btn-lg" id="pickBtn">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="M8 11V3M4.8 6.2 8 3l3.2 3.2M2.5 13h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Выбрать фото
+            </button>
+            <div class="samples">
+              <span class="samples-label">Нет фото под рукой? Откройте демо-сцену:</span>
+              <div class="samples-list" role="group" aria-label="Демонстрационные сцены">
+                <button type="button" class="sample-chip" data-sample="night-street">
+                  <span class="sample-dot" style="--c:#E4572E"></span> Вечерняя улица
+                </button>
+                <button type="button" class="sample-chip" data-sample="reading-page">
+                  <span class="sample-dot" style="--c:#1E6B63"></span> Страница текста
+                </button>
+                <button type="button" class="sample-chip" data-sample="balloon">
+                  <span class="sample-dot" style="--c:#D9A441"></span> Воздушные шары
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage -->
+          <div class="stage" id="stage" hidden>
+            <img class="stage-img stage-original" id="originalImg" alt="Исходная фотография" draggable="false">
+            <div class="after-layer" id="afterLayer">
+              <img class="stage-img" id="resultImg" alt="Как эту фотографию видит человек с выбранными параметрами зрения" draggable="false">
+            </div>
+
+            <span class="viewer-label label-before" id="labelBefore">Оригинал</span>
+            <span class="viewer-label label-after" id="labelAfter">Как видит глаз</span>
+
+            <div class="split-handle" id="splitHandle" role="slider" tabindex="0"
+                 aria-label="Позиция сравнения: оригинал слева, симуляция справа"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal">
+              <span class="split-line" aria-hidden="true"></span>
+              <span class="split-grip" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="m9.5 8-4 4 4 4M14.5 8l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+
+            <div class="processing" id="processing" hidden role="status" aria-live="polite">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="processingLabel">Считаем оптику…</span>
+            </div>
+
+            <div class="viewer-error" id="viewerError" hidden role="alert">
+              <strong>Не удалось обработать кадр</strong>
+              <span id="errorText">Проверьте соединение с сервером и попробуйте ещё раз.</span>
+              <button type="button" class="btn btn-light" id="retryBtn">Повторить</button>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="insights" id="insights" hidden>
+          <div class="metrics" id="metrics"></div>
+          <p class="verdict" id="verdict"></p>
+        </div>
+
+        <div class="workspace-foot">
+          <span class="foot-model">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M2 12c2.2-6 4.8-8.5 6-8.5S11.8 6 14 12M4.5 9.6h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            Волновой PSF · линейный свет · 3 длины волны
+          </span>
+          <span id="timing" class="timing">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= METHOD ================= -->
+    <section id="method" class="section method-section" aria-labelledby="methodTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Под капотом</p>
+            <h2 id="methodTitle">Не размытие «на глаз», а <em>модель</em> оптики</h2>
+          </div>
+          <p class="section-lede">Сначала считается физика: волновой фронт, зрачок и аккомодация. Затем поверх линейного света накладываются рассеяние, дефекты поля зрения и цветовые матрицы.</p>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card">
+            <span class="method-num">01</span>
+            <h3>Волновой фронт и PSF</h3>
+            <p>Зрачок 2–8 мм, дефокус и астигматизм задаются квадратичной фазой. Три длины волны — 460, 550 и 640 нм — усредняются, чтобы убрать когерентные кольца. Преобразование Фурье даёт функцию рассеяния точки (PSF), которая сворачивается с фотографией в линейном RGB.</p>
+            <div class="method-tags"><span>FFT</span><span>3 λ</span><span>PSF</span></div>
+          </article>
+          <article class="method-card">
+            <span class="method-num">02</span>
+            <h3>Аккомодация и дистанция</h3>
+            <p>Глаз фокусируется на круг наименьшего рассеяния. Доступный запас зависит от возраста: 18.5 − 0.3 × возраст, D (формула Гофстеттера). Поэтому близорукость зависит от расстояния до сцены, а пресбиопия проявляется вблизи.</p>
+            <div class="method-tags"><span>круг наименьшего рассеяния</span><span>возраст</span></div>
+          </article>
+          <article class="method-card">
+            <span class="method-num">03</span>
+            <h3>Другие нарушения</h3>
+            <p>Катаракта — поглощение, рассеяние, потеря контраста и ореолы. Глаукома — неровное сужение поля. ВМД — искажение линий и центральная скотома. Мушки — тени в стекловидном теле. Дальтонизм — матрицы Машаду и соавторов (2009).</p>
+            <div class="method-tags"><span>линейный свет</span><span>детерминированно</span></div>
+          </article>
+          <article class="method-card method-card-warn">
+            <span class="method-num">04</span>
+            <h3>Границы модели</h3>
+            <p>Фотография — плоская проекция: нет глубины и разных планов, бинокулярного зрения, движений глаз и нейроадаптации. Не учитываются аберрации высоких порядков, вершинное расстояние очков, хроматическая аберрация и калибровка вашего экрана.</p>
+            <div class="method-tags"><span>не диагноз</span><span>приближение</span></div>
+          </article>
+        </div>
+
+        <div class="caveat">
+          <div class="caveat-mark" aria-hidden="true">!</div>
+          <div>
+            <h3>Как честно использовать симулятор</h3>
+            <p>Он хорош для объяснения нарушений зрения, обучения, проверки доступности интерфейсов и как художественный инструмент. Реальное восприятие индивидуально: мозг достраивает картинку, привыкает к дефектам и по-разному реагирует на свет и движение. Для постановки диагноза и подбора коррекции обращайтесь к офтальмологу или оптометристу.</p>
+          </div>
+        </div>
+
+        <p class="sources">
+          <span>Опора:</span>
+          <a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html" target="_blank" rel="noopener">Machado et al., 2009</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/33394934/" target="_blank" rel="noopener">Vincent, Marin &amp; Legras, 2021</a>
+          <a href="https://lume.ufrgs.br/handle/10183/253917" target="_blank" rel="noopener">UFRGS: wave-optics eye simulation</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= API ================= -->
+    <section id="api" class="section api-section" aria-labelledby="apiTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Для разработчиков</p>
+            <h2 id="apiTitle">API, который <em>видит</em> за вас</h2>
+          </div>
+          <p class="section-lede">Отправьте фотографию и параметры — получите результат и метаданные расчёта. Без хранения файлов, без сессий, без лишних зависимостей.</p>
+        </div>
+
+        <div class="api-grid">
+          <div class="api-card api-endpoints">
+            <h3>Эндпоинты</h3>
+            <ul class="endpoint-list">
+              <li>
+                <div class="endpoint-line"><span class="method method-post">POST</span><code>/api/v1/simulate</code></div>
+                <p><code>multipart/form-data</code>: файл <code>image</code>, JSON в поле <code>params</code> или отдельные поля. По умолчанию возвращает изображение; с <code>response_format=json</code> — JSON с base64 и <code>meta</code>.</p>
+              </li>
+              <li>
+                <div class="endpoint-line"><span class="method method-post">POST</span><code>/api/v1/simulate/base64</code></div>
+                <p>Тот же расчёт целиком в JSON: <code>image_base64</code>, <code>params</code>, <code>output</code>. Ответ всегда JSON.</p>
+              </li>
+              <li>
+                <div class="endpoint-line"><span class="method method-get">GET</span><code>/api/v1/presets</code></div>
+                <p>Готовые пресеты, значения по умолчанию и лимиты сервера.</p>
+              </li>
+              <li>
+                <div class="endpoint-line"><span class="method method-get">GET</span><code>/api/v1/parameters</code></div>
+                <p>JSON-схема всех параметров с диапазонами и описаниями.</p>
+              </li>
+              <li>
+                <div class="endpoint-line"><span class="method method-get">GET</span><code>/api/v1/health</code></div>
+                <p>Статус сервиса, версия движка и ограничения.</p>
+              </li>
+            </ul>
+            <div class="api-doc-links">
+              <a href="/docs" target="_blank" rel="noopener">Swagger UI <span aria-hidden="true">↗</span></a>
+              <a href="/redoc" target="_blank" rel="noopener">ReDoc <span aria-hidden="true">↗</span></a>
+              <a href="/openapi.json" target="_blank" rel="noopener">openapi.json <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="api-card api-code">
+            <div class="code-head">
+              <div class="code-tabs" role="tablist" aria-label="Примеры запросов">
+                <button type="button" class="code-tab is-active" role="tab" aria-selected="true" data-code-tab="curl">cURL</button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="python">Python</button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="json">JSON + base64</button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="meta">Ответ</button>
+              </div>
+              <button type="button" class="copy-btn" id="copyCodeBtn" aria-label="Скопировать код">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" stroke="currentColor" stroke-width="1.4"/></svg>
+                <span>Копировать</span>
+              </button>
+            </div>
+            <pre class="code-block" tabindex="0" aria-label="Пример запроса"><code id="codeBlock">Загрузка примера…</code></pre>
+            <div class="code-foot">
+              <span class="code-dot" aria-hidden="true"></span>
+              <span>Базовый URL: <code class="js-origin">http://localhost:8000</code></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="api-lower">
+          <details class="api-card api-params" open>
+            <summary>
+              <span class="params-title">Параметры симуляции <span class="params-count">15 полей</span></span>
+              <svg class="chev" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="table-scroll">
+              <table class="params-table">
+                <thead>
+                  <tr><th>Поле</th><th>Диапазон</th><th>По умолчанию</th><th>Что означает</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>sphere_d</code></td><td>−15…+12</td><td><code>0</code></td><td>Сфера по рецепту, D: минус — близорукость, плюс — дальнозоркость</td></tr>
+                  <tr><td><code>cylinder_d</code></td><td>−6…+6</td><td><code>0</code></td><td>Цилиндр (астигматизм), D; минус — стандартная запись</td></tr>
+                  <tr><td><code>axis_deg</code></td><td>0…180</td><td><code>0</code></td><td>Ось цилиндра, °: 0 и 180 — горизонталь, 90 — вертикаль</td></tr>
+                  <tr><td><code>viewing_distance_m</code></td><td>0.1…20 / <code>null</code></td><td><code>null</code></td><td>Расстояние до сцены, м; <code>null</code> или <code>"inf"</code> — вдаль</td></tr>
+                  <tr><td><code>age_years</code></td><td>6…100</td><td><code>30</code></td><td>Возраст для расчёта запаса аккомодации</td></tr>
+                  <tr><td><code>accommodation_amplitude_d</code></td><td>0…16 / <code>null</code></td><td><code>null</code></td><td>Ручной запас аккомодации, D; <code>null</code> — по возрасту</td></tr>
+                  <tr><td><code>pupil_mm</code></td><td>2…8</td><td><code>4.0</code></td><td>Диаметр зрачка, мм</td></tr>
+                  <tr><td><code>field_of_view_deg</code></td><td>20…100</td><td><code>45</code></td><td>Горизонтальное поле зрения, которое представляет фото, °</td></tr>
+                  <tr><td><code>cataract</code></td><td>0…100</td><td><code>0</code></td><td>Катаракта, %</td></tr>
+                  <tr><td><code>cataract_type</code></td><td><code>nuclear</code> · <code>cortical</code> · <code>subcapsular</code></td><td><code>nuclear</code></td><td>Тип помутнения хрусталика</td></tr>
+                  <tr><td><code>glaucoma</code></td><td>0…100</td><td><code>0</code></td><td>Сужение поля зрения (поздняя глаукома), %</td></tr>
+                  <tr><td><code>amd</code></td><td>0…100</td><td><code>0</code></td><td>Макулодистрофия: скотома и метаморфопсия, %</td></tr>
+                  <tr><td><code>floaters</code></td><td>0…100</td><td><code>0</code></td><td>Плавающие помутнения, %</td></tr>
+                  <tr><td><code>color_deficiency</code></td><td><code>none</code> · <code>protan</code> · <code>deutan</code> · <code>tritan</code></td><td><code>none</code></td><td>Тип нарушения цветовосприятия</td></tr>
+                  <tr><td><code>color_deficiency_severity</code></td><td>0…1</td><td><code>0.7</code></td><td>Выраженность; 1 — дихромазия</td></tr>
+                  <tr class="row-sep"><td><code>output_format</code></td><td><code>auto</code> · <code>jpeg</code> · <code>png</code> · <code>webp</code></td><td><code>auto</code></td><td>Формат результата (multipart-эндпоинт)</td></tr>
+                  <tr><td><code>quality</code></td><td>40…100</td><td><code>88</code></td><td>Качество JPEG/WebP</td></tr>
+                  <tr><td><code>max_dimension</code></td><td>256…лимит сервера</td><td>2048</td><td>Максимальная сторона результата, px</td></tr>
+                  <tr><td><code>response_format</code></td><td><code>image</code> · <code>json</code></td><td><code>image</code></td><td>Вернуть файл или JSON с base64 и <code>meta</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <div class="api-card api-notes">
+            <h3>Что важно знать</h3>
+            <ul class="note-list">
+              <li><strong>Приватность.</strong> Изображения обрабатываются только в рамках запроса и не сохраняются на сервере. В логах — лишь технические метрики.</li>
+              <li><strong>Лимиты.</strong> По умолчанию: файл до 15 МБ, до 60 Мп, сторона результата до 2560 px. Меняются переменными окружения.</li>
+              <li><strong>Защита.</strong> Для публичного сервера включите <code>API_KEYS</code> и <code>RATE_LIMIT_PER_MINUTE</code>, поставьте reverse proxy с TLS и ограничением размера тела запроса.</li>
+              <li><strong>Формат ответа.</strong> Метаданные расчёта лежат в <code>meta</code> (JSON-режим) или в base64url-JSON заголовке <code>X-Simulation-Meta</code> (режим изображения).</li>
+              <li><strong>Ошибки.</strong> Единый конверт <code>{"error": {"code", "message", "details"}}</code> для всех ошибок API: 400, 401, 404, 413, 415, 422, 429, 500.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">апертура</span>
+        <span>Симулятор зрения · образовательный проект</span>
+      </div>
+      <p class="footer-note">Не является медицинским изделием или рекомендацией. © 2026</p>
+      <div class="footer-links">
+        <a href="#studio">Симулятор</a>
+        <a href="/docs" target="_blank" rel="noopener">API</a>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1067" viewBox="0 0 1600 1067">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1430"/>
+      <stop offset=".42" stop-color="#1C2A58"/>
+      <stop offset=".72" stop-color="#6E3E68"/>
+      <stop offset="1" stop-color="#F0904F"/>
+    </linearGradient>
+    <radialGradient id="horizon" cx=".5" cy="1" r=".62">
+      <stop offset="0" stop-color="#FFC078" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#F58A58" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#F58A58" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B2849"/>
+      <stop offset=".45" stop-color="#191D36"/>
+      <stop offset="1" stop-color="#0C1324"/>
+    </linearGradient>
+    <linearGradient id="leftWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B213F"/>
+      <stop offset="1" stop-color="#0E152A"/>
+    </linearGradient>
+    <linearGradient id="rightWall" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#102F35"/>
+      <stop offset="1" stop-color="#0C1B26"/>
+    </linearGradient>
+    <linearGradient id="lampGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE2A8" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#FFC56B" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#FFB35C" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="bulb" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFFDF2"/>
+      <stop offset=".35" stop-color="#FFE3A6"/>
+      <stop offset="1" stop-color="#FFB24F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="neonPink" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FF6F91" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FF6F91" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD48A" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#FFD48A" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#FFD48A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wetPink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF7196" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#FF7196" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#FF7196" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wetTeal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5BD5C8" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#5BD5C8" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#5BD5C8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur18" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1600" height="1067" fill="url(#sky)"/>
+  <rect y="300" width="1600" height="520" fill="url(#horizon)"/>
+  <g fill="#FFF6DE">
+    <circle cx="150" cy="118" r="2.2" opacity=".85"/>
+    <circle cx="352" cy="78" r="1.6" opacity=".6"/>
+    <circle cx="520" cy="164" r="1.8" opacity=".7"/>
+    <circle cx="716" cy="86" r="1.5" opacity=".55"/>
+    <circle cx="884" cy="132" r="2" opacity=".7"/>
+    <circle cx="1090" cy="66" r="1.7" opacity=".65"/>
+    <circle cx="1290" cy="140" r="1.5" opacity=".5"/>
+    <circle cx="1456" cy="90" r="2.1" opacity=".75"/>
+    <circle cx="1010" cy="210" r="1.4" opacity=".45"/>
+    <circle cx="430" cy="230" r="1.4" opacity=".45"/>
+  </g>
+
+  <!-- Distant skyline -->
+  <g fill="#161C3E" opacity=".92">
+    <rect x="520" y="470" width="74" height="190"/>
+    <rect x="598" y="426" width="52" height="234"/>
+    <rect x="654" y="502" width="64" height="158"/>
+    <rect x="722" y="390" width="38" height="270"/>
+    <path d="M741 350l10 40h-20z"/>
+    <rect x="764" y="486" width="58" height="174"/>
+    <rect x="826" y="454" width="46" height="206"/>
+    <rect x="876" y="512" width="70" height="148"/>
+    <rect x="950" y="440" width="54" height="220"/>
+    <rect x="1008" y="488" width="64" height="172"/>
+    <rect x="1076" y="522" width="50" height="138"/>
+  </g>
+  <g fill="#FFD27D">
+    <g opacity=".82">
+      <rect x="612" y="452" width="8" height="12"/><rect x="628" y="452" width="8" height="12"/>
+      <rect x="612" y="478" width="8" height="12"/><rect x="628" y="512" width="8" height="12"/>
+      <rect x="735" y="420" width="7" height="10"/><rect x="735" y="448" width="7" height="10"/>
+      <rect x="735" y="482" width="7" height="10"/><rect x="740" y="528" width="7" height="10"/>
+      <rect x="778" y="506" width="8" height="12"/><rect x="796" y="538" width="8" height="12"/>
+      <rect x="840" y="480" width="8" height="12"/><rect x="840" y="516" width="8" height="12"/>
+      <rect x="852" y="552" width="8" height="12"/>
+      <rect x="962" y="468" width="8" height="12"/><rect x="978" y="504" width="8" height="12"/>
+      <rect x="964" y="540" width="8" height="12"/>
+      <rect x="1024" y="512" width="9" height="12"/><rect x="1046" y="546" width="9" height="12"/>
+    </g>
+    <g fill="#7FE3DD" opacity=".7">
+      <rect x="542" y="500" width="7" height="10"/><rect x="566" y="534" width="7" height="10"/>
+      <rect x="672" y="524" width="8" height="11"/><rect x="892" y="534" width="8" height="11"/>
+      <rect x="1090" y="544" width="7" height="11"/>
+    </g>
+  </g>
+
+  <!-- Left building -->
+  <path d="M0 128 L472 238 L472 700 L0 900 Z" fill="url(#leftWall)"/>
+  <path d="M0 128 L472 238 L472 252 L0 148 Z" fill="#2E3763" opacity=".55"/>
+  <g fill="#0A1024" opacity=".6">
+    <path d="M92 190 L92 856 M236 226 L236 780 M370 252 L370 724" stroke="#070C1C" stroke-width="10"/>
+  </g>
+  <!-- Left windows -->
+  <g>
+    <g fill="#FFC96F">
+      <rect x="34" y="196" width="40" height="66" rx="3" transform="skewY(12)"/>
+      <rect x="34" y="388" width="40" height="66" rx="3" transform="skewY(12)"/>
+      <rect x="146" y="214" width="42" height="66" rx="3" transform="skewY(12)" opacity=".92"/>
+      <rect x="266" y="238" width="44" height="64" rx="3" transform="skewY(12)" opacity=".3"/>
+      <rect x="266" y="438" width="44" height="64" rx="3" transform="skewY(12)" opacity=".9"/>
+      <rect x="398" y="276" width="42" height="62" rx="3" transform="skewY(12)" opacity=".85"/>
+      <rect x="146" y="598" width="42" height="66" rx="3" transform="skewY(12)" opacity=".24"/>
+      <rect x="34" y="590" width="40" height="66" rx="3" transform="skewY(12)" opacity=".88"/>
+    </g>
+    <g fill="#122445" stroke="#FFC96F" stroke-width="3">
+      <rect x="146" y="402" width="42" height="66" rx="3" transform="skewY(12)" opacity=".8"/>
+      <rect x="34" y="286" width="40" height="66" rx="3" transform="skewY(12)" opacity=".75"/>
+      <rect x="398" y="470" width="42" height="62" rx="3" transform="skewY(12)" opacity=".8"/>
+    </g>
+    <g stroke="#090F22" stroke-width="3" opacity=".7">
+      <path d="M54 200v62M166 218v62M54 394v62M288 442v62M34 292v62" transform="skewY(0)"/>
+    </g>
+  </g>
+
+  <!-- Left neon sign -->
+  <g transform="translate(64 330)">
+    <ellipse cx="176" cy="64" rx="230" ry="110" fill="url(#neonPink)" filter="url(#blur18)"/>
+    <rect x="4" y="4" width="330" height="112" rx="18" fill="#151937" stroke="#FF8AA5" stroke-width="5"/>
+    <rect x="16" y="16" width="306" height="88" rx="11" fill="none" stroke="#FFB3C4" stroke-width="2" opacity=".75"/>
+    <text x="163" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="50" letter-spacing="6" fill="#FFF4F6">ОПТИКА</text>
+    <text x="163" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="5" fill="#FFC2D0">ОЧКИ · ЛИНЗЫ · СВЕТ</text>
+  </g>
+
+  <!-- Right building -->
+  <path d="M1600 86 L1136 228 L1136 690 L1600 906 Z" fill="url(#rightWall)"/>
+  <path d="M1600 86 L1136 228 L1136 244 L1600 108 Z" fill="#246068" opacity=".45"/>
+  <g stroke="#07161C" stroke-width="10" opacity=".65">
+    <path d="M1492 148 L1492 846 M1352 196 L1352 782 M1234 230 L1234 730"/>
+  </g>
+  <!-- Right windows -->
+  <g>
+    <g fill="#FFD07A">
+      <rect x="1512" y="190" width="44" height="68" rx="3" opacity=".92"/>
+      <rect x="1404" y="220" width="42" height="66" rx="3" opacity=".3"/>
+      <rect x="1282" y="256" width="42" height="64" rx="3" opacity=".9"/>
+      <rect x="1512" y="384" width="44" height="68" rx="3" opacity=".35"/>
+      <rect x="1282" y="438" width="42" height="64" rx="3" opacity=".25"/>
+      <rect x="1512" y="578" width="44" height="68" rx="3" opacity=".9"/>
+      <rect x="1404" y="594" width="42" height="66" rx="3" opacity=".88"/>
+    </g>
+    <g fill="#12313B" stroke="#FFD07A" stroke-width="3">
+      <rect x="1404" y="404" width="42" height="66" rx="3" opacity=".85"/>
+      <rect x="1512" y="286" width="44" height="68" rx="3" opacity=".85"/>
+      <rect x="1282" y="564" width="42" height="64" rx="3" opacity=".8"/>
+    </g>
+  </g>
+
+  <!-- Right vertical sign -->
+  <g transform="translate(1352 318)">
+    <ellipse cx="80" cy="100" rx="130" ry="150" fill="url(#neonPink)" filter="url(#blur18)" opacity=".5"/>
+    <rect x="4" y="0" width="132" height="230" rx="16" fill="#102A33" stroke="#5AD8CC" stroke-width="5"/>
+    <rect x="15" y="11" width="110" height="208" rx="10" fill="none" stroke="#9DF0E7" stroke-width="2" opacity=".6"/>
+    <text x="70" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#F4FFFD">КА</text>
+    <text x="70" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#F4FFFD">ФЕ</text>
+    <path d="M34 128h72" stroke="#9DF0E7" stroke-width="2" opacity=".7"/>
+    <text x="70" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#FFD27D">24</text>
+    <text x="70" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="2.5" fill="#9DF0E7">ЧАСА</text>
+  </g>
+
+  <!-- Road -->
+  <path d="M640 640 L960 640 L1600 1067 L0 1067 Z" fill="url(#road)"/>
+  <!-- Sidewalks -->
+  <path d="M472 700 L640 640 L0 1067 L0 900 Z" fill="#232544"/>
+  <path d="M1136 690 L960 640 L1600 1067 L1600 906 Z" fill="#16293A"/>
+  <path d="M472 700 L640 640 L610 630 L430 684 Z" fill="#3B3C63" opacity=".7"/>
+  <path d="M1136 690 L960 640 L992 630 L1176 676 Z" fill="#2B5060" opacity=".7"/>
+
+  <!-- Wet reflections -->
+  <g filter="url(#blur8)">
+    <rect x="170" y="820" width="130" height="210" fill="url(#wet)" opacity=".7"/>
+    <rect x="430" y="770" width="68" height="230" fill="url(#wetPink)" opacity=".75"/>
+    <rect x="1210" y="780" width="70" height="240" fill="url(#wetTeal)" opacity=".75"/>
+    <rect x="1400" y="810" width="90" height="230" fill="url(#wet)" opacity=".6"/>
+    <rect x="760" y="720" width="80" height="300" fill="url(#wet)" opacity=".5"/>
+  </g>
+  <g fill="#FFCF86" opacity=".3" filter="url(#blur3)">
+    <rect x="214" y="884" width="14" height="72" rx="7"/>
+    <rect x="254" y="900" width="14" height="62" rx="7"/>
+    <rect x="1422" y="868" width="14" height="82" rx="7"/>
+    <rect x="1466" y="906" width="14" height="52" rx="7"/>
+    <rect x="782" y="784" width="12" height="98" rx="6"/>
+  </g>
+
+  <!-- Perspective lane marks and crosswalk -->
+  <g fill="#F4E7D0">
+    <path d="M798 660 L802 660 L818 692 L778 692 Z" opacity=".9"/>
+    <path d="M806 716 L814 716 L836 764 L786 764 Z" opacity=".9"/>
+    <path d="M826 800 L838 800 L866 880 L800 880 Z" opacity=".92"/>
+    <g opacity=".88">
+      <path d="M300 920 L420 920 L392 950 L258 950 Z"/>
+      <path d="M488 920 L608 920 L594 950 L460 950 Z"/>
+      <path d="M676 920 L796 920 L796 950 L662 950 Z"/>
+      <path d="M864 920 L984 920 L1000 950 L866 950 Z"/>
+      <path d="M1052 920 L1172 920 L1206 950 L1070 950 Z"/>
+      <path d="M1240 920 L1360 920 L1412 950 L1278 950 Z"/>
+    </g>
+  </g>
+
+  <!-- Street lamps -->
+  <g>
+    <path d="M560 650 L560 430 Q560 392 598 392 L680 392" fill="none" stroke="#0B1022" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="676" cy="408" rx="130" ry="150" fill="url(#lampGlow)" opacity=".8"/>
+    <circle cx="678" cy="404" r="62" fill="url(#bulb)" opacity=".95"/>
+    <circle cx="678" cy="404" r="18" fill="#FFF8E6"/>
+    <rect x="664" y="384" width="28" height="10" rx="4" fill="#0B1022"/>
+
+    <path d="M1046 646 L1046 430 Q1046 392 1008 392 L936 392" fill="none" stroke="#081822" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="940" cy="408" rx="120" ry="142" fill="url(#lampGlow)" opacity=".72"/>
+    <circle cx="938" cy="404" r="58" fill="url(#bulb)" opacity=".95"/>
+    <circle cx="938" cy="404" r="17" fill="#FFF8E6"/>
+    <rect x="924" y="384" width="28" height="10" rx="4" fill="#081822"/>
+  </g>
+
+  <!-- Far hanging lights across the street -->
+  <g fill="none" stroke="#0A1020" stroke-width="2.5" opacity=".8">
+    <path d="M640 600 Q800 648 960 600"/>
+  </g>
+  <g>
+    <circle cx="720" cy="625" r="26" fill="url(#bulb)"/><circle cx="720" cy="625" r="6.5" fill="#FFF7E4"/>
+    <circle cx="800" cy="637" r="28" fill="url(#bulb)"/><circle cx="800" cy="637" r="7" fill="#FFF7E4"/>
+    <circle cx="880" cy="625" r="26" fill="url(#bulb)"/><circle cx="880" cy="625" r="6.5" fill="#FFF7E4"/>
+  </g>
+
+  <!-- Silhouette of a pedestrian with umbrella -->
+  <g transform="translate(1030 760)">
+    <ellipse cx="0" cy="0" rx="62" ry="12" fill="#070D18" opacity=".5"/>
+    <path d="M-31 -22 C-34 -92 -8 -114 -2 -138 L10 -138 C16 -112 32 -88 28 -22 Z" fill="#0A1120"/>
+    <path d="M-2 -136 L-16 -218 L0 -225 L16 -218 L8 -136 Z" fill="#0C1424"/>
+    <circle cx="0" cy="-236" r="18" fill="#0C1424"/>
+    <path d="M-12 -20 L-14 2 L-2 2 L0 -18 L4 2 L16 2 L12 -20 Z" fill="#0A1120"/>
+    <path d="M-70 -216 Q0 -306 72 -216 Q44 -230 18 -214 Q0 -236 -18 -214 Q-44 -230 -70 -216 Z" fill="#B7331A"/>
+    <path d="M0 -260 V-128" stroke="#100C14" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Distant car lights -->
+  <g>
+    <ellipse cx="770" cy="624" rx="44" ry="26" fill="url(#bulb)" opacity=".85"/>
+    <ellipse cx="832" cy="624" rx="44" ry="26" fill="url(#bulb)" opacity=".85"/>
+    <circle cx="770" cy="624" r="8" fill="#FF4A3A"/><circle cx="832" cy="624" r="8" fill="#FF4A3A"/>
+    <rect x="748" y="636" width="106" height="26" rx="8" fill="#0B1224"/>
+  </g>
+
+  <!-- Foreground atmospheric grading -->
+  <rect width="1600" height="1067" fill="none"/>
+  <rect y="560" width="1600" height="507" fill="url(#wet)" opacity=".08"/>
+</svg>
